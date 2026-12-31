@@ -30,7 +30,7 @@ ul{list-style:none;padding:0}li{padding:16px 0;border-bottom:1px solid var(--dee
 <section><h2>My promises</h2><ul><li>I’ll listen, even to the long version of the story.</li><li>I’ll cheer for you on the good days and stay on the hard ones.</li><li>I’ll make more time for us.</li></ul></section>
 <section class="hero"><h2>A first toast</h2><p>To your smile, to new places, and to 2027.</p><button class="main" onclick="burst(8);this.textContent='Cheers! Happy New Year 🥂'">Raise a glass</button><p>With love,<br>Jo</p></section>
 <script>
-['That smile','Sunshine yellow','Pretty in pink','Too cool','Pure elegance','That look'].forEach((t,i)=>document.getElementById('photos').insertAdjacentHTML('beforeend',`<figure><img src="p${i+1}.jpeg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`));
+['That smile','Sunshine yellow','Pretty in pink','Too cool','Pure elegance','That look'].forEach((t,i)=>document.getElementById('photos').insertAdjacentHTML('beforeend',`<figure><img src="IMG_${7545+i}.jpeg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`));
 document.querySelectorAll('.l').forEach(b=>b.onclick=()=>{document.querySelectorAll('.l').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('wish').textContent=b.dataset.w;burst(1)});
 const end=new Date(2027,0,1);function tick(){let s=Math.floor((end-Date.now())/1000);document.getElementById('count').textContent=s>0?`${Math.floor(s/3600)}h ${Math.floor(s/60)%60}m ${s%60}s to midnight`:'Happy New Year!'}tick();setInterval(tick,1000);
 const c=document.getElementById('c'),x=c.getContext('2d');let P=[],on=false;
