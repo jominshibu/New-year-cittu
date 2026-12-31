@@ -1,27 +1,27 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>You are my 2027</title>
-<meta name="claude:search" content="A New Year 2027 greeting page with fireworks, a countdown, paper lanterns holding wishes, six photos, promises and a toast button. Night-sky design with marigold lanterns.">
+<meta name="claude:search" content="A New Year 2027 greeting page with fireworks, a countdown, paper lanterns holding wishes, six photos, promises and a toast button. Light blue design with marigold lanterns.">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#4a0a1c;--deep:#72172f;--gold:#ffc247;--rose:#ff5c8a;--ink:#fff6e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;background:var(--sky)}
-*{box-sizing:border-box;margin:0}body{background:var(--sky);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;text-align:center}
+:root{--sky:#a9daf5;--deep:#1f5f86;--gold:#ffc247;--rose:#ff5c8a;--ink:#0b2a40;--paper:#fffdf8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;background:var(--sky)}
+*{box-sizing:border-box;margin:0}body{color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;text-align:center}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 section{max-width:640px;margin:auto;padding:64px 20px}
 h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(2.8rem,13vw,5rem)}h2{font-size:2rem;margin-bottom:24px}
 .hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;gap:20px}
-#count{font-family:Gloock,serif;font-size:1.7rem;color:var(--gold)}
+#count{font-family:Gloock,serif;font-size:1.7rem;color:var(--deep)}
 button{font:600 1rem Figtree,sans-serif;cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.main{background:var(--rose);color:var(--sky);border:0;border-radius:40px;padding:14px 28px;align-self:center}
+.main{background:var(--rose);color:var(--ink);border:0;border-radius:40px;padding:14px 28px;align-self:center}
 .lanterns{display:flex;justify-content:center;gap:14px}
-.l{width:30%;max-width:130px;height:160px;border:0;border-radius:48% 48% 40% 40%;background:radial-gradient(#ffe29a,var(--gold) 55%,#e8722c);color:var(--sky);border-top:10px solid var(--deep);border-bottom:10px solid var(--deep)}
-.l[aria-pressed=true]{box-shadow:0 0 50px var(--gold)}
+.l{width:30%;max-width:130px;height:160px;border:0;border-radius:48% 48% 40% 40%;background:radial-gradient(#ffe29a,var(--gold) 55%,#e8722c);color:var(--ink);border-top:10px solid var(--deep);border-bottom:10px solid var(--deep)}
+.l[aria-pressed=true]{box-shadow:0 0 40px 8px #fff}
 #wish{min-height:5em;margin-top:24px;font-size:1.2rem}
-figure{background:var(--ink);color:var(--sky);padding:10px 10px 14px;margin:0 0 36px;transform:rotate(-1.5deg)}figure:nth-of-type(even){transform:rotate(1.5deg)}
+figure{background:var(--paper);color:var(--ink);padding:10px 10px 14px;margin:0 0 36px;transform:rotate(-1.5deg);box-shadow:0 8px 24px rgba(11,42,64,.2)}figure:nth-of-type(even){transform:rotate(1.5deg)}
 img{display:block;width:100%;height:auto}figcaption{font-family:Gloock,serif;padding-top:12px}
-ul{list-style:none;padding:0}li{padding:16px 0;border-bottom:1px solid var(--deep)}
-html,body{background:#3d0614}
-body{min-height:100vh;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.35),transparent 420px),linear-gradient(160deg,rgba(255,255,255,.18),transparent 30%,transparent 70%,rgba(255,255,255,.18)),#4a0718}
+ul{list-style:none;padding:0}li{padding:16px 0;border-bottom:1px solid rgba(11,42,64,.25)}
+html,body{background:#a9daf5}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.7),transparent 420px),linear-gradient(160deg,rgba(255,255,255,.35),transparent 30%,transparent 70%,rgba(255,255,255,.35)),#a9daf5}
 </style></head><body><canvas id="c"></canvas>
 <section class="hero"><h1>You are my 2027</h1><p>A little New Year wish, made just for you.</p><p id="count" aria-live="off"></p><button class="main" onclick="burst(5)">Light the sky</button></section>
 <section><h2>My wishes for your year</h2><p style="margin-bottom:20px">Tap a lantern.</p><div class="lanterns">
@@ -37,7 +37,7 @@ const U=['https://raw.githubusercontent.com/jominshibu/New-year-cittu/89c242305c
 document.querySelectorAll('.l').forEach(b=>b.onclick=()=>{document.querySelectorAll('.l').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('wish').textContent=b.dataset.w;burst(1)});
 const end=new Date(2027,0,1);function tick(){let s=Math.floor((end-Date.now())/1000);document.getElementById('count').textContent=s>0?`${Math.floor(s/3600)}h ${Math.floor(s/60)%60}m ${s%60}s to midnight`:'Happy New Year!'}tick();setInterval(tick,1000);
 const c=document.getElementById('c'),x=c.getContext('2d');let P=[],on=false;
-function burst(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;c.width=innerWidth;c.height=innerHeight;for(let k=0;k<n;k++){const X=Math.random()*c.width,Y=Math.random()*c.height*.6,col=['#ffc247','#ff5c8a','#7ee8fa','#fff6e8'][k%4];for(let i=0;i<60;i++){const a=i/60*6.283,v=1+Math.random()*4;P.push({x:X,y:Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:60+Math.random()*30,col})}}if(!on){on=true;draw()}}
+function burst(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;c.width=innerWidth;c.height=innerHeight;for(let k=0;k<n;k++){const X=Math.random()*c.width,Y=Math.random()*c.height*.6,col=['#e8960c','#e6336b','#1f5f86','#ffffff'][k%4];for(let i=0;i<60;i++){const a=i/60*6.283,v=1+Math.random()*4;P.push({x:X,y:Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:60+Math.random()*30,col})}}if(!on){on=true;draw()}}
 function draw(){x.clearRect(0,0,c.width,c.height);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.u;p.y+=p.v;p.v+=.05;p.u*=.98;x.globalAlpha=Math.min(1,p.l/40);x.fillStyle=p.col;x.fillRect(p.x,p.y,3,3)}on=P.length>0;if(on)requestAnimationFrame(draw)}
 burst(4);
 </script></body></html>
