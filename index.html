@@ -4,7 +4,7 @@
 <meta name="claude:search" content="A New Year 2027 greeting page with fireworks, a countdown, paper lanterns holding wishes, six photos, promises and a toast button. Night-sky design with marigold lanterns.">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#1b1145;--deep:#2b1a63;--gold:#ffc247;--rose:#ff5c8a;--ink:#fff6e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;background:var(--sky)}
+:root{--sky:#4a0a1c;--deep:#72172f;--gold:#ffc247;--rose:#ff5c8a;--ink:#fff6e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;background:var(--sky)}
 *{box-sizing:border-box;margin:0}body{background:var(--sky);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;text-align:center}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 section{max-width:640px;margin:auto;padding:64px 20px}
@@ -20,6 +20,8 @@ button{font:600 1rem Figtree,sans-serif;cursor:pointer}button:focus-visible{outl
 figure{background:var(--ink);color:var(--sky);padding:10px 10px 14px;margin:0 0 36px;transform:rotate(-1.5deg)}figure:nth-of-type(even){transform:rotate(1.5deg)}
 img{display:block;width:100%;height:auto}figcaption{font-family:Gloock,serif;padding-top:12px}
 ul{list-style:none;padding:0}li{padding:16px 0;border-bottom:1px solid var(--deep)}
+html,body{background:#3d0614}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.35),transparent 420px),linear-gradient(160deg,rgba(255,255,255,.18),transparent 30%,transparent 70%,rgba(255,255,255,.18)),#4a0718}
 </style></head><body><canvas id="c"></canvas>
 <section class="hero"><h1>You are my 2027</h1><p>A little New Year wish, made just for you.</p><p id="count" aria-live="off"></p><button class="main" onclick="burst(5)">Light the sky</button></section>
 <section><h2>My wishes for your year</h2><p style="margin-bottom:20px">Tap a lantern.</p><div class="lanterns">
